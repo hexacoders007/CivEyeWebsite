@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --blue:#1D79FA;
+  --frost:#E5F0FF;
+  --cardTop:#D3E4FF;  /* a touch bluer */
+  --cardMid:#E5EFFF;
+  --cardBot:#FFFFFF;
+  --ink:#0A1F44;
+}
+
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+body{ margin:0; font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); }
+
+/* ===== BG: TOP (blue) -> BOTTOM (white) ===== */
+.lo-bg{
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(180deg, #1D79FA 0%, #E5F0FF 100%);
+  padding: 56px 16px;
+}
+
+/* ===== Card: bluer gradient + blur ===== */
+.lo-card{
+  width:min(980px, 92vw);
+  padding: 28px 56px 34px;
+  background: linear-gradient(180deg, var(--cardTop) 0%, var(--cardMid) 45%, var(--cardBot) 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(10,31,68,0.10);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== Brand centered ===== */
+.lo-brand-center{
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  margin-bottom: 12px;
+}
+.lo-logo{
+  width: 250px;             /* bigger to match the heading */
+  height: 250px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+}
+.lo-title-wrap{ text-align:center; }
+.lo-title{
+  margin:0;
+  font-size:72px;
+  line-height:1;
+  font-weight:550;         /* thinner than 800 */
+  letter-spacing:0.2px;
+  color:#111827;
+}
+.lo-tag{
+  margin-top:6px; font-weight:600; color:rgba(10,31,68,0.75);
+}
+
+/* ===== Form: narrower, centered ===== */
+.lo-form{
+  width: 520px;
+  margin: 12px auto 0;
+}
+.lo-label{
+  display:block;
+  font-size: 14px;
+  font-weight:600;
+  color: rgba(10,31,68,0.85);
+  margin: 18px 0 8px;
+  text-align:left;
+}
+.lo-input{
+  width:100%; height:46px; border-radius:12px; border:0;
+  background:#fff;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+  padding: 0 16px;
+  outline:none; font-size:14px;
+}
+
+/* Row */
+.lo-row{ display:flex; align-items:center; gap:16px; margin-top:14px; }
+.lo-row.between{ justify-content:space-between; }
+.lo-remember{ display:flex; align-items:center; gap:8px; color:#334155; font-size:14px; }
+.lo-remember input{ width:16px; height:16px; }
+
+.lo-link{ color: var(--blue); text-decoration:none; font-weight:600; }
+.lo-link:hover{ text-decoration: underline; }
+
+/* Buttons same width as inputs */
+.lo-primary{
+  width:100%; height:46px; border-radius:12px; border:none;
+  background: var(--blue);
+  color:#fff; font-weight:700; font-size:16px; cursor:pointer;
+  margin-top:18px;
+  box-shadow: 0 14px 22px rgba(29,121,250,0.32);
+  transition: transform .04s ease, box-shadow .2s ease;
+}
+.lo-primary:active{ transform: translateY(1px); box-shadow: 0 10px 16px rgba(29,121,250,0.28); }
+
+.lo-google{
+  width:100%; height:46px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(10,31,68,0.14);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+  margin-top:12px; cursor:pointer; font-weight:600;
+}
+.lo-gicon{ display:inline-flex; align-items:center; }
+
+.lo-footer{ text-align:center; margin-top:14px; color:#475569; font-size:14px; }
+
+/* Responsive */
+@media (max-width:720px){
+  .lo-title{ font-size:48px; }
+  .lo-form{ width:100%; }
+  .lo-logo{ width:56px; height:56px; }
+}
+
+/* --- tighten the card padding a bit --- */
+.lo-card{
+  /* existing styles… */
+  padding: 20px 56px 28px;           /* was 28px 56px 34px */
+}
+
+/* --- BRAND ROW: fix height + overlay the big logo --- */
+.lo-brand-center{
+  position: relative;
+  display:flex; align-items:center; justify-content:center;
+  height: 120px;                      /* fixed row height (title-sized) */
+  margin-bottom: 6px;                 /* less gap below the brand */
+}
+
+/* keep logo BIG, but remove it from layout flow */
+.lo-logo{
+  position: absolute;
+  /* place it just to the left of the centered title block */
+  right: calc(50% + 55px);           /* tweak +/- a few px to nudge horizontally */
+  top: -60px;                         /* pulls it up so it doesn't add vertical space */
+  width: 225px;
+  height: 225px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+}
+
+/* title block stays centered */
+.lo-title-wrap{ text-align:center; }
+
+/* bring the inputs closer to the brand */
+.lo-form{
+  width: 520px;
+  margin: 6px auto 0;                 /* was 12px */
+}
+
+/* reduce spacing under labels a touch (optional) */
+.lo-label{ margin: 14px 0 6px; }

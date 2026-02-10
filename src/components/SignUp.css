@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+  --civ-blue:#1D79FA;
+  --civ-frost:#E5F0FF;
+  --civ-frost-80:#E5F0FF80;
+  --civ-dark:#0A1F44;
+}
+
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+body{ margin:0; font-family:"Poppins",sans-serif; }
+
+/* Top -> Bottom gradient */
+.su-bg{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, var(--civ-blue), var(--civ-frost));
+  padding:40px 16px;
+}
+
+/* Main card */
+.su-card{
+  width:min(1180px, 100%);
+  min-height:560px;
+  display:grid;
+  grid-template-columns: 480px 1fr;
+  background: var(--civ-frost-80);
+  border-radius:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border:1px solid rgba(255,255,255,0.5);
+  overflow:hidden;
+}
+
+/* LEFT side */
+/* LEFT column — remove inner padding/gap and make it full-bleed */
+/* ========== LEFT COLUMN: make poster FULL-BLEED ========== */
+.su-left{
+  padding: 0;                 /* remove outer gap on the left column */
+  display: flex;
+}
+
+.su-left-inner{
+  padding: 0;                 /* remove inner padding */
+  margin: 0;
+  width: 100%;
+  background: transparent;    /* kill pale panel look */
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+}
+
+/* Poster fills the entire left column, flush with the main card */
+.su-poster{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;               /* remove thin white border */
+  border-radius: 18px 0 0 18px;   /* match main card’s left corners */
+  overflow: hidden;               /* clip image to rounded corners */
+}
+
+/* Full-bleed image */
+.su-poster img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;             /* no inline-img whitespace gap */
+}
+
+/* Darken image slightly */
+.su-poster::after{
+  content: "";
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.28);
+  z-index: 1;                 /* over image, under text */
+}
+
+/* CivEye on top-left of the image */
+.su-brand{
+  position: absolute; z-index: 2;
+  top: 22px; left: 24px;      /* matches reference spacing */
+  font-size: 44px; font-weight: 700; color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,.35);
+}
+
+/* Caption + dots centered at the bottom */
+.su-poster-bottom{
+  position: absolute; z-index: 2;
+  left: 0; right: 0; bottom: 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+
+/* ========== L/R separation stays equal ========== */
+/* Keep the divider line and equal spacing without pushing the poster in */
+.su-right{ padding: 34px 40px 28px; position: relative; }
+.su-right::before{
+  content:"";
+  position:absolute; left:0; top:24px; bottom:24px; width:1px;
+  background: rgba(10,31,68,0.08);
+}
+
+/* ========== Button subtle bottom shadow ========== */
+.su-btn{
+  min-width:150px; height:44px; border-radius:28px; border:none;
+  background: var(--civ-blue); color:#fff; font-weight:700; font-size:16px; cursor:pointer;
+  box-shadow: 0 12px 20px rgba(0,0,0,0.18);  /* more visible below */
+  transition: transform .05s ease, box-shadow .2s ease;
+}
+.su-btn:active{ transform: translateY(1px); box-shadow: 0 9px 16px rgba(0,0,0,0.16); }
+.su-caption{
+  color:#ffffff; font-weight:600; font-size:22px;
+  text-shadow:0 3px 10px rgba(0,0,0,0.35);
+}
+.su-dots{ display:flex; gap:14px; align-items:center; }
+.su-dots .dot{ width:26px; height:4px; border-radius:8px; background:rgba(255,255,255,0.55); }
+.su-dots .dot.active{ background:#fff; }
+
+/* RIGHT side */
+.su-right{ padding:34px 40px 28px; position:relative; }
+.su-head h1{ margin:0 0 6px; font-size:36px; color:var(--civ-dark); font-weight:700; }
+.su-head p{ margin:0 0 24px; color:rgba(10,31,68,0.72); font-size:14px; font-weight:500; }
+.su-login-link{ color:var(--civ-blue); text-decoration:none; font-weight:600; }
+
+/* Equal separation between poster and form */
+.su-right::before{
+  content:"";
+  position:absolute;
+  left:0; top:24px; bottom:24px;
+  width:1px;
+  background: rgba(10,31,68,0.08);
+}
+
+/* Grid (2 equal columns) */
+.su-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px 26px;
+}
+.su-field{ display:flex; flex-direction:column; gap:8px; position:relative; }
+.su-field label{
+  font-size:12px; color:rgba(10,31,68,0.85); font-weight:600;
+  text-align:left;                   /* left aligned labels */
+}
+.su-field input,
+.su-field select,
+.su-ss-input{
+  height:46px; border-radius:10px; border:0; padding:0 14px;
+  background:#fff; box-shadow:0 6px 22px rgba(0,0,0,0.10);
+  outline:none; font-size:14px; color:#1a1a1a; width:100%;
+}
+
+/* Native select arrow (Zone/Role) */
+.su-select select{
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  padding-right:38px;
+}
+.su-caret{
+  position:absolute; right:14px; bottom:14px; width:18px; height:18px; pointer-events:none;
+  mask: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 8l4 4 4-4" stroke="black" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/18px 18px no-repeat;
+  background:#9db6f7;
+}
+
+/* Address pin on RIGHT */
+.su-with-icon-right input{ padding-right:38px; }
+.su-pin-right{
+  position:absolute; right:12px; bottom:13px; width:18px; height:18px; pointer-events:none;
+  background:#9db6f7;
+  mask: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M10 18s6-5.33 6-10a6 6 0 10-12 0c0 4.67 6 10 6 10zM10 11a3 3 0 110-6 3 3 0 010 6z" fill="black"/></svg>') center/18px 18px no-repeat;
+}
+
+/* ===== Custom SearchSelect (City/State) ===== */
+.su-ss-wrap{ position:relative; }
+.su-ss-input{ padding-right:38px; }      /* space for caret */
+.su-ss-dropdown{
+  position:absolute; left:0; right:0; top:calc(100% + 6px);
+  background:#fff; border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,0.16);
+  max-height: 184px;                     /* ~4 items @ 44px each */
+  overflow-y:auto; padding:6px;
+  z-index: 5;
+}
+.su-ss-option{
+  padding:10px 12px; border-radius:8px; cursor:pointer; font-size:14px;
+}
+.su-ss-option:hover{ background:#f3f6ff; }
+.su-ss-empty{ padding:10px 12px; color:#777; }
+
+/* CTA centered under grid */
+.su-actions{ margin-top:26px; }
+.su-actions-center{ display:flex; justify-content:center; }
+.su-btn{
+  min-width:150px; height:44px; border-radius:28px; border:none;
+  background:var(--civ-blue); color:#fff; font-weight:700; font-size:16px; cursor:pointer;
+  box-shadow:0 10px 22px rgba(29,121,250,0.35);
+  transition: transform .05s ease, box-shadow .2s ease;
+}
+.su-btn:active{ transform: translateY(1px); box-shadow:0 8px 18px rgba(29,121,250,0.30); }
+
+/* Responsive */
+@media (max-width:1100px){
+  .su-card{ grid-template-columns:1fr; }
+  .su-left{ display:none; }
+  .su-right::before{ display:none; }
+}
+
+/* Poster container — remove inner gap, keep rounded corners */
+.su-poster{
+  position: relative;
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;                 /* ensures image is clipped to the box */
+  border: 2px solid rgba(255,255,255,0.7);
+  /* no padding or margins -> full-bleed image */
+}
+
+/* Dark overlay over the image */
+.su-poster::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.28);     /* tweak 0.25–0.35 to taste */
+  z-index: 1;                        /* sits above img, below text */
+}
+
+/* Full-bleed image */
+.su-poster img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;                    /* removes default inline img gap */
+  z-index: 0;                        /* under overlay */
+  position: relative;
+}
+
+/* Move CivEye onto the image and above overlay */
+.su-brand{
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  z-index: 2;                        /* above overlay */
+  font-size: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  letter-spacing: 0.2px;
+  pointer-events: none;
+  mix-blend-mode: normal;            /* ensure clean white */
+}
+
+/* Bottom caption block centered */
+.su-poster-bottom{
+  position:absolute;
+  left:0; right:0; bottom:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  z-index: 2;                        /* above overlay */
+}
+
+/* Slightly stronger but soft shadow only BELOW the button */
+.su-btn{
+  min-width:150px;
+  height:44px;
+  border-radius:28px;
+  border:none;
+  background: var(--civ-blue);
+  color:#fff;
+  font-weight:700;
+  font-size:16px;
+  cursor:pointer;
+  /* subtle drop shadow mostly below */
+  box-shadow: 0 10px 18px rgba(0,0,0,0.18);
+  transition: transform .05s ease, box-shadow .2s ease;
+}
+.su-btn:active{
+  transform: translateY(1px);
+  box-shadow: 0 8px 14px rgba(0,0,0,0.16);
+}

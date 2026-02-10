@@ -1,0 +1,353 @@
+/* Urgent.css - Styling for Priority/Urgent Issues Page */
+
+/* ---------- CORE: two-column content area ---------- */
+.content-area {
+  display: grid;                                  /* two columns */
+  grid-template-columns: minmax(0, 1fr) 380px;    /* main | sidebar */
+  align-items: stretch;                           /* stretch both to same height */
+  gap: 24px;
+  width: 100%;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+/* LEFT: Priority issues list card — match sidebar height + scroll inside */
+.priority-issues-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 120px);
+  max-height: calc(100vh - 120px);
+  overflow: auto;                                 /* scroll list inside */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;                                   /* prevent overflow pushing sidebar */
+}
+
+/* Section Header */
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  color: #1a1a1a;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.section-subtitle {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+.priority-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Let the list fill the card height */
+.issues-list {
+  flex: 1 1 auto;
+}
+
+/* Issue Cards */
+.issue-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.issue-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Issue Image */
+.issue-image {
+  margin-right: 20px;
+}
+
+.issue-img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.image-placeholder {
+  width: 80px;
+  height: 60px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Issue Details */
+.issue-details {
+  flex-grow: 1;
+}
+
+.issue-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.issue-location {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.issue-location svg {
+  margin-right: 4px;
+}
+
+/* Assign Button */
+.btn-assign {
+  background-color: #4285f4;
+  border: 2px solid #4285f4;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-assign:hover {
+  background-color: #3367d6;
+  border-color: #3367d6;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.3);
+  color: white;
+}
+
+/* Time Ago */
+.text-muted {
+  font-size: 13px;
+  color: #999;
+  margin-left: 8px;
+}
+
+/* Issue Actions (Status) */
+.issue-actions {
+  text-align: right;
+}
+
+.status-badge {
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-badge.status-resolved {
+  color: #28a745;
+  background-color: white;
+  border: 1px solid #e9ecef;
+}
+
+.status-badge.status-in-progress {
+  color: #ffc107;
+  background-color: #fff8dc;
+  border: 1px solid #ffeaa7;
+}
+
+.status-badge.status-pending {
+  color: #dc3545;
+  background-color: #fff5f5;
+  border: 1px solid #fed7d7;
+}
+
+/* ---------- RIGHT: Department performance sidebar ---------- */
+.department-performance-sidebar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 100px;                                     /* below fixed header */
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  z-index: 2;
+}
+
+/* Sidebar Title */
+.sidebar-title {
+  color: #1a1a1a;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 20px;
+}
+
+.tab-btn.active {
+  background-color: #f0f0f0;
+  color: #1a1a1a;
+}
+
+.performance-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+/* Chart Section */
+.chart-section {
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.chart-container {
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.performance-chart {
+  width: 100%;
+  height: 100%;
+}
+
+/* Priority Breakdown Section */
+.priority-breakdown-section {
+  margin-top: 24px;
+}
+
+.priority-item {
+  margin-bottom: 16px;
+}
+
+.priority-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.priority-stats {
+  font-size: 12px;
+  color: #666;
+}
+
+.progress-bar-container {
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* Utilities (subset) */
+.d-flex { display: flex !important; }
+.align-items-center { align-items: center !important; }
+.align-items-start { align-items: flex-start !important; }
+.justify-content-between { justify-content: space-between !important; }
+.flex-grow-1 { flex-grow: 1 !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: .25rem !important; }
+.mb-2 { margin-bottom: .5rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.me-1 { margin-right: .25rem !important; }
+.me-2 { margin-right: .5rem !important; }
+.me-3 { margin-right: 1rem !important; }
+.ms-1 { margin-left: .25rem !important; }
+.ms-auto { margin-left: auto !important; }
+.p-0 { padding: 0 !important; }
+.text-end { text-align: right !important; }
+.text-muted { color: #6c757d !important; }
+.rounded-circle { border-radius: 50% !important; }
+.position-relative { position: relative !important; }
+.position-absolute { position: absolute !important; }
+.row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; }
+.col-md-4, .col-md-8 { position: relative; width: 100%; padding-right: 15px; padding-left: 15px; }
+@media (min-width: 768px) {
+  .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .content-area { 
+    grid-template-columns: 1fr; 
+  }
+  .priority-issues-section {
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .department-performance-sidebar { 
+    position: static; 
+    max-height: none; 
+  }
+}
+@media (max-width: 768px) {
+  .content-area { 
+    grid-template-columns: 1fr; 
+  }
+  .priority-issues-section {
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .department-performance-sidebar { 
+    position: static; 
+    max-height: none; 
+  }
+  .row { flex-direction: column; text-align: center; }
+  .col-md-4, .col-md-8 { width: 100%; margin-top: 16px; }
+  .text-end { text-align: center !important; }
+  .tab-navigation { justify-content: center; gap: 8px; }
+  .chart-container { height: 120px; }
+}
+
+/* Sidebar scrollbar */
+.department-performance-sidebar::-webkit-scrollbar { width: 6px; }
+.department-performance-sidebar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+.department-performance-sidebar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+.department-performance-sidebar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }

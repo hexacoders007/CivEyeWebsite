@@ -1,0 +1,151 @@
+/* resolvedIssues.css */
+
+/* ===== Layout (GRID, not flex) ===== */
+.resolved-issues-container {
+  display: grid !important;                         /* force grid to avoid parent flex conflicts */
+  grid-template-columns: minmax(0, 1fr) 380px;      /* main | sidebar */
+  gap: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #f8f9fa;
+}
+
+/* Main panel */
+.main-content {
+  min-width: 0;                                     /* allows content to shrink within grid cell */
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar (explicit grid column; no fixed width needed now) */
+.feedback-sidebar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  position: sticky;
+  top: 88px;                                        /* adjust to your top bar height */
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  z-index: 1;
+}
+
+/* ===== Header Styling ===== */
+.resolved-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resolved-title {
+  color: #1a1a1a;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.resolved-subtitle {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ===== Issue Cards ===== */
+.issues-list { min-height: 120px; }
+
+.issue-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.issue-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.issue-title {
+  color: #1a1a1a;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.issue-location {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== Priority Badges ===== */
+.priority-badge { padding: 4px 12px; border-radius: 16px; font-size: 12px; font-weight: 500; border: none; }
+.badge-warning { background-color: #ffc107; color: #000; }
+.badge-orange  { background-color: #fd7e14; color: #fff; }
+.badge-danger  { background-color: #dc3545; color: #fff; }
+.priority-badge-small { padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 500; }
+
+/* ===== Status Badge ===== */
+.status-badge { display: flex; align-items: center; font-size: 14px; font-weight: 500; }
+.status-badge.resolved { color: #28a745; }
+.status-badge.resolved-small { font-size: 12px; color: #28a745; }
+.status-dot { width: 8px; height: 8px; background-color: #28a745; border-radius: 50%; margin-right: 6px; }
+
+/* ===== Feedback Button ===== */
+.feedback-btn { color: #4285f4 !important; text-decoration: none !important; font-size: 14px; font-weight: 500; display: flex; align-items: center; }
+.feedback-btn:hover { color: #3367d6 !important; }
+
+/* ===== Sidebar Header ===== */
+.sidebar-header h4 { color: #1a1a1a; font-size: 20px; font-weight: 600; }
+
+/* ===== Search Input ===== */
+.search-container { position: relative; }
+.search-input {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 16px 12px 40px;
+  font-size: 14px;
+}
+.search-input:focus { background-color: #fff; border-color: #4285f4; box-shadow: 0 0 0 0.2rem rgba(66, 133, 244, 0.25); }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+/* ===== Feedback Items ===== */
+.feedback-item { border: 1px solid #e9ecef; border-radius: 8px; padding: 16px; background: #fff; transition: all 0.2s ease; }
+.feedback-item:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+.feedback-issue-title { color: #1a1a1a; font-size: 14px; font-weight: 600; margin: 0 0 4px 0; }
+.feedback-location { color: #666; font-size: 12px; margin: 0 0 4px 0; display: flex; align-items: center; }
+.feedback-meta { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.feedback-user { color: #1a1a1a; font-size: 14px; font-weight: 500; }
+.feedback-comment { color: #333; font-size: 13px; line-height: 1.4; margin: 0 0 4px 0; }
+.more-btn { color: #4285f4 !important; font-size: 12px; text-decoration: none !important; padding: 0; }
+.more-btn:hover { color: #3367d6 !important; }
+
+/* ===== Rating Stars ===== */
+.rating { display: flex; align-items: center; gap: 2px; }
+.star { color: #ddd; font-size: 14px; }
+.star.filled { color: #ffc107; }
+
+/* ===== User Avatars ===== */
+.user-avatar { width: 32px; height: 32px; object-fit: cover; }
+.user-avatar-small { width: 24px; height: 24px; object-fit: cover; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  .resolved-issues-container {
+    grid-template-columns: 1fr;                     /* stack on narrower screens */
+  }
+  .feedback-sidebar {
+    position: static;                                /* disable sticky when stacked */
+    max-height: none;
+  }
+}
